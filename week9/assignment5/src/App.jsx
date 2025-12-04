@@ -95,19 +95,19 @@ class UserProfileData {
     this.completeTasks = [];
   }
   /**
-   * @returns {number} the number of tasks this user has not completed.
+   * @returns {number} the number of tasks this user has ***not*** completed.
    */
   getIncompleteTaskCount() {
     return this.tasks.length;
   }
   /**
-   * @returns {number} the number of tasks this user has marked as completed.
+   * @returns {number} the number of tasks this user ***has*** completed.
    */
   getCompleteTaskCount() {
     return this.completeTasks.length;
   }
   /**
-   * @returns {number} the total number of tasks (*Complete + Incomplete*) for this user.
+   * @returns {number} the ***total*** number of tasks (*both complete and incomplete*) for this user.
    */
   getTotalTaskCount() {
     return this.getCompleteTaskCount() + this.getIncompleteTaskCount;
@@ -155,7 +155,7 @@ function UserProfile({ newUser }) {
       newTask.complete
     ]);
     setTaskCount(taskCount + 1);
-  };
+  }
 
 
   return (
@@ -180,12 +180,13 @@ function UserProfile({ newUser }) {
 
 function UserProfilesSelector({ firstUser }) {
   const [profiles, setProfiles] = useState([]);
+  const [newProfile, setNewProfile] = useState("");
   const [currentProfile, setCurrentProfile] = useState("");
 
   const handleAddProfile = () => {
-    setUserProfiles([...userProfiles]);
+    setUserProfiles([...profiles]);
     console.log("added user profile");
-  };
+  }
 
   return (
     <form style={{ top: 5 + "px", right: 5 + "px", position: "fixed" }}>

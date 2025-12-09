@@ -135,7 +135,7 @@ function UserProfile({ newUser }) {
 
   // update the next new task text on input box changed
   const handleSetNextTaskText = (e) => {
-    console.log(e.target.value)
+    console.log("next Task is: " + e.target.value)
     setNextTaskText(e.target.value)
   };
 
@@ -150,8 +150,8 @@ function UserProfile({ newUser }) {
     setTasks([
       ...tasks,
       newTask.description,
-      newTask.complete,
-      newTask.createdAt.toDateString,
+      newTask.id,
+      newTask.createdAt.toDateString(),
       newTask.complete
     ]);
     setTaskCount(taskCount + 1);
@@ -171,7 +171,12 @@ function UserProfile({ newUser }) {
       {tasks.map((item, index) => (
 
         <Container key={index} style={{ margin: 10 + "px" }} className="md-col-4">
-
+          <table>
+            <tbody>
+              <tr>{item.name}</tr>
+              <tr>{item.description}</tr>
+            </tbody>
+          </table>
         </Container>
       ))}
     </>
